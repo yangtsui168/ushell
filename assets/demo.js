@@ -19,25 +19,20 @@
     if(samples[index])card.dataset.sample='true';regions.append(card);return card;
   });
   let phase='idle', index=-1, place=-1, point=dock, from=dock, to=dock;
-  let elapsed=0, last=0, frame=0, running=false, started=false, isVisible=true, hold=0, manual=false;
+  let elapsed=0, last=0, frame=0, running=false, isVisible=!('IntersectionObserver' in window), hold=0, manual=false;
   const LOOP_HOLD=4500;
   const gantry = window.createGantry?.(id('gantry'));
   if (!gantry) return;
-  const note=media.matches?null:document.createElement('span');
-  if(note){note.className='loop-note';note.textContent='自动循环';note.hidden=true;play.after(note);}
   function setButton() {
     play.dataset.playing=String(running);
-    play.firstElementChild.textContent=media.matches ? (phase==='done' || phase==='idle'?'逐区查看':'下一个分区') : running?'暂停巡检':phase==='done'?'重播巡检':phase==='idle'?'播放巡检':'继续巡检';
-    if(note)note.hidden=manual||phase==='idle';
+    play.firstElementChild.textContent=media.matches ? (phase==='done' || phase==='idle'?'逐区查看':'下一个分区') : (running||hold)?'暂停巡检':phase==='done'?'重播巡检':phase==='idle'?'播放巡检':'继续巡检';
   }
+  function eligible() {return isVisible && !manual && !media.matches && !document.hidden;}
   function clearHold() {if(hold){clearTimeout(hold);hold=0;}}
   function scheduleLoop() {
-    if(manual||media.matches)return;
-    clearHold();
-    hold=setTimeout(()=>{
-      hold=0;
-      if(!running && isVisible && !document.hidden)start();
-    },LOOP_HOLD);
+    if(hold||!eligible())return;
+    hold=setTimeout(()=>{hold=0;if(eligible())start();},LOOP_HOLD);
+    setButton();
   }
   function drawTexture(region) {
     const ctx=preview.getContext('2d'), {width:w,height:h}=preview;
@@ -120,29 +115,32 @@
     if(running)frame=requestAnimationFrame(tick);
   }
   function pause() {running=false;cancelAnimationFrame(frame);frame=last=0;clearHold();setButton();}
-  function start() {clearHold();started=true;done.clear();point=dock;select(0);running=true;update();draw();frame=requestAnimationFrame(tick);}
+  function resume() {if(running)return;running=true;setButton();frame=requestAnimationFrame(tick);}
+  function start() {clearHold();done.clear();point=dock;select(0);resume();update();draw();}
+  function reconcile() {
+    if(!eligible()) {if(running||hold)pause();return;}
+    if(phase==='idle')start();else if(phase==='done')scheduleLoop();else resume();
+  }
   function stepWithoutMotion() {
     if(phase==='idle' || phase==='done'){done.clear();place=-1;}
     if(place+1>=route.length){phase='done';update();draw();return;}
     select(place+1);point=to;phase='result';done.add(index);update();draw();
   }
   play.addEventListener('click',()=>{
-    started=true;
-    if(running){manual=true;pause();return;}
+    if(running||hold){manual=true;pause();return;}
     if(media.matches){manual=true;stepWithoutMotion();return;}
     manual=false;
-    if(phase==='idle'||phase==='done')start();
-    else {running=true;setButton();frame=requestAnimationFrame(tick);}
+    if(phase==='done'&&eligible())start();else reconcile();
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden && running)pause();});
-  media.addEventListener?.('change',()=>{if(media.matches && running)pause();else setButton();});
-  if('ResizeObserver' in window)new ResizeObserver(draw).observe(id('machine-view'));
+  document.addEventListener('visibilitychange',reconcile);
+  media.addEventListener?.('change',()=>{reconcile();setButton();});
+  const view=id('machine-view');
+  if('ResizeObserver' in window)new ResizeObserver(draw).observe(view);
   else window.addEventListener('resize',draw);
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
-    isVisible=entry.isIntersecting;
-    if(isVisible && !started && !media.matches && !document.hidden)start();
-    else if(isVisible && !running && phase==='done' && !manual && !media.matches && !document.hidden)start();
-    if(isVisible)draw();
-  },{threshold:.35}).observe(id('machine-view'));
+    isVisible=entry.isIntersecting && entry.intersectionRatio>=.12;
+    reconcile();
+  },{threshold:[0,.12]}).observe(view);
   update();draw();play.disabled=false;
+  if(isVisible)reconcile();
 })();

@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="assets/connect.css">
   <link rel="stylesheet" href="assets/gallery.css">
   <link rel="stylesheet" href="assets/validation-stage.css">
+  <link rel="stylesheet" href="assets/showcase.css">
   <script src="assets/mix-validation.js" defer></script>
   <script src="assets/structure-selected.js" defer></script>
   <script src="assets/constitutive-data.js" defer></script>
@@ -29,6 +30,7 @@
   <script src="assets/erection-scene.js" defer></script>
   <script src="assets/validation-stage.js" defer></script>
   <script src="assets/story.js" defer></script>
+  <script src="assets/gallery.js" defer></script>
   <script src="assets/demo.js" defer></script>
 </head>
 <body>
@@ -62,15 +64,21 @@
 
     <section class="chapter band" id="structure" aria-labelledby="structure-title"><div class="wrap">
       <div class="structure-top">
-        <header class="chapter-head" data-reveal><p class="kicker">02 / 结构验证</p><h2 id="structure-title">让实拍和曲线说话</h2><ol class="test-index" aria-label="四组结构试验"><li><b>01</b>组合模壳受弯</li><li><b>02</b>组合板受弯</li><li><b>03</b>组合柱轴压与偏压</li><li><b>04</b>焊接组合墙偏压</li></ol></header>
-        <div class="gallery" data-gallery>
-          <div class="gallery-track">
-            <figure class="gallery-slide is-current"><img src="assets/test-shell.webp" width="364" height="208" alt="组合模壳受弯试验现场，试件架在支座上受跨中荷载"><figcaption><b>01</b>组合模壳受弯</figcaption></figure>
-            <figure class="gallery-slide"><img src="assets/test-slab.webp" width="338" height="174" alt="组合板受弯试验现场，四点弯曲加载"><figcaption><b>02</b>组合板受弯</figcaption></figure>
-            <figure class="gallery-slide"><img src="assets/test-column.webp" width="632" height="600" alt="组合柱 Z2 轴心受压试验现场"><figcaption><b>03</b>组合柱轴压 · Z2</figcaption></figure>
-            <figure class="gallery-slide"><img src="assets/test-wall.webp" width="431" height="420" alt="焊接连接组合墙偏心受压试验现场"><figcaption><b>04</b>焊接组合墙偏压</figcaption></figure>
+        <header class="chapter-head" data-reveal><p class="kicker">02 / 结构验证</p><h2 id="structure-title">让实拍和曲线说话</h2><p>看模壳、板、柱、墙在加载下如何变形，再对照曲线</p></header>
+        <div class="gallery" data-gallery role="region" aria-label="试验实拍" aria-roledescription="轮播" tabindex="0">
+          <div class="gallery-track" id="test-gallery-track">
+            <figure class="gallery-slide is-current"><img src="assets/test-shell.webp" width="364" height="208" decoding="async" alt="组合模壳受弯试验现场，试件架在支座上受跨中荷载"><figcaption><b>01</b>点焊模壳受弯</figcaption></figure>
+            <figure class="gallery-slide"><img src="assets/trial-shell-continuous.webp" width="386" height="207" decoding="async" alt="S-2 模壳在加载压头下弯曲，跨中可见竖向裂缝"><figcaption><b>02</b>S-2 通长焊模壳受弯</figcaption></figure>
+            <figure class="gallery-slide"><img src="assets/test-slab.webp" width="338" height="174" decoding="async" alt="组合板受弯试验现场，四点弯曲加载"><figcaption><b>03</b>组合板四点弯曲</figcaption></figure>
+            <figure class="gallery-slide"><img src="assets/trial-slab-s4.webp" width="335" height="173" decoding="async" alt="S-4 组合板试件受弯后的裂缝，上方可见加载配件"><figcaption><b>04</b>S-4 组合板受弯裂缝</figcaption></figure>
+            <figure class="gallery-slide"><img src="assets/test-column.webp" width="632" height="600" decoding="async" alt="Z2 组合柱轴心受压试验现场"><figcaption><b>05</b>Z2 组合柱轴压</figcaption></figure>
+            <figure class="gallery-slide"><img src="assets/trial-column-p1.webp" width="417" height="601" decoding="async" alt="P1 组合柱偏压后钢板局部屈曲，表面可见测线"><figcaption><b>06</b>P1 组合柱偏压屈曲</figcaption></figure>
+            <figure class="gallery-slide"><img src="assets/test-wall.webp" width="431" height="420" decoding="async" alt="焊接连接组合墙偏心受压试验现场"><figcaption><b>07</b>焊接组合墙偏压</figcaption></figure>
+            <figure class="gallery-slide"><img src="assets/trial-wall-cold.webp" width="447" height="459" decoding="async" alt="W-2 冷连接组合墙受压侧的加载夹具、测线及局部屈曲标记"><figcaption><b>08</b>W-2 冷连接组合墙偏压</figcaption></figure>
+            <figure class="gallery-slide"><img src="assets/trial-weld-shear.webp" width="222" height="377" decoding="async" alt="不锈钢板纵向受剪试件的焊接区域近照"><figcaption><b>09</b>角焊缝纵向受剪试件</figcaption></figure>
           </div>
-          <div class="gallery-dots" aria-label="切换试验实拍"><button type="button" aria-current="true" aria-label="第 1 张，组合模壳受弯"></button><button type="button" aria-label="第 2 张，组合板受弯"></button><button type="button" aria-label="第 3 张，组合柱轴压"></button><button type="button" aria-label="第 4 张，焊接组合墙偏压"></button></div>
+          <div class="gallery-controls"><button class="gallery-toggle" type="button" data-gallery-toggle aria-controls="test-gallery-track">暂停</button><div class="gallery-nav"><button class="gallery-step" type="button" data-gallery-prev aria-label="上一张" aria-controls="test-gallery-track">‹</button><span class="gallery-counter" data-gallery-counter aria-live="off">01 / 09</span><button class="gallery-step" type="button" data-gallery-next aria-label="下一张" aria-controls="test-gallery-track">›</button></div></div>
+          <div class="gallery-dots" role="group" aria-label="切换试验实拍"><button type="button" aria-current="true" aria-label="第 1 张，点焊模壳受弯"></button><button type="button" aria-label="第 2 张，通长焊模壳受弯"></button><button type="button" aria-label="第 3 张，组合板四点弯曲"></button><button type="button" aria-label="第 4 张，S-4 组合板受弯裂缝"></button><button type="button" aria-label="第 5 张，Z2 组合柱轴压"></button><button type="button" aria-label="第 6 张，P1 组合柱偏压屈曲"></button><button type="button" aria-label="第 7 张，焊接组合墙偏压"></button><button type="button" aria-label="第 8 张，冷连接组合墙偏压"></button><button type="button" aria-label="第 9 张，角焊缝纵向受剪试件"></button></div>
         </div>
       </div>
       <div class="test-rows">
@@ -79,13 +87,14 @@
         <article class="test-entry" data-reveal><header><span>03</span><h3>组合柱轴压与偏压</h3></header><p>同类箍筋试件，偏心率 0.2 增至 0.3，峰值荷载下降约 8.1%</p><div class="plot" data-structure="column-axial"></div></article>
         <article class="test-entry" data-reveal><header><span>04</span><h3>组合墙偏压</h3></header><p>同偏心率 0.6、同为 4 个 PBL，增厚钢肋后极限荷载提高约 19.9%</p><div class="plot" data-structure="wall-weld-pbl-thickness"></div></article>
       </div>
-      <a class="handoff" href="#mix"><span class="handoff-meta">下一章 · 03</span><b class="handoff-title">可信配比</b><span class="handoff-why">试验给出承载力上限；要让每批强度稳定达标，先过配比的三道关</span><span class="handoff-arrow" aria-hidden="true">↓</span></a>
+      <a class="handoff" href="#mix"><span class="handoff-meta">下一章 · 03</span><b class="handoff-title">可信配比</b><span class="handoff-why">结构试验看承载表现；材料配比先验证预测模型，再判断候选值不值得试配</span><span class="handoff-arrow" aria-hidden="true">↓</span></a>
     </div></section>
 
     <section class="chapter wrap" id="mix" aria-labelledby="mix-title">
-      <header class="chapter-head" data-reveal><p class="kicker">03 / 可信配比</p><h2 id="mix-title">固废降本，强度有门槛</h2><p>矿渣和超细粉煤灰替代部分胶材。模型筛选，试配确认</p></header>
-      <div class="visual feature-stage" id="trust-demo"><div class="visual-top"><h3>一组配比，怎么选？</h3><button id="trust-play" type="button" class="button secondary">播放原理</button></div><div id="trust-stage"><noscript><p>先先比对近邻，再看强度下界，最后试配确认95% 为单侧可靠度设计目标</p></noscript></div></div>
-      <div class="visual mix-visual" id="val-demo" data-reveal><div class="visual-top"><h3>分折训练 · 对比随机切分</h3><button id="val-play" type="button" class="button secondary">播放对比</button></div><div id="validation-stage"><noscript><p>随机切分会让同一篇文献的试件分落两侧；按文献分组后整篇留作检验，折外误差 16.86 MPa，中位数基线 24.51 MPa</p></noscript></div><div class="split fold-split"><div><ol id="fold-grid" class="fold-grid" aria-label="五折验证轮次"></ol><p id="fold-summary" class="body-muted">折外检验 · 同一篇文献不跨折</p></div><div class="fold-chart"><h4>28 天强度 · 实测与预测</h4><div id="fold-plot" class="plot"></div></div></div><div class="metrics"><div><b>1,344</b><span>28 天数据点</span></div><div><b>144</b><span>文献分组</span></div><div><b>16.86 MPa</b><span>折外平均绝对误差</span></div><div><b>约 31%</b><span>较中位数基线误差下降</span></div></div></div>
+      <header class="chapter-head" data-reveal><p class="kicker">03 / 可信配比</p><h2 id="mix-title">固废降本，强度有门槛</h2><p>矿渣和超细粉煤灰替代部分胶材。先验证模型，再决定哪些配比值得试</p></header>
+      <div class="visual mix-visual" id="val-demo"><div class="visual-top"><h3>先验证模型：能预测没见过的文献吗？</h3><button id="val-play" type="button" class="button secondary">播放对比</button></div><div id="validation-stage"><noscript><p>按文献分组做五折验证，整篇留作检验。折外平均绝对误差 16.86 MPa，同折中位数基线 24.51 MPa</p></noscript></div><div class="split fold-split"><div><ol id="fold-grid" class="fold-grid" aria-label="五折验证轮次"></ol><p id="fold-summary" class="body-muted">折外检验 · 同一篇文献不跨折</p></div><div class="fold-chart"><h4>28 天强度 · 实测与预测</h4><div id="fold-plot" class="plot"></div></div></div><div class="metrics"><div><b>1,344</b><span>28 天数据点</span></div><div><b>144</b><span>文献分组</span></div><div><b>16.86 MPa</b><span>折外平均绝对误差</span></div><div><b>约 31%</b><span>较中位数基线误差下降</span></div></div></div>
+      <div class="mix-bridge"><b>模型有参考价值，新配比还要单独过关</b><p>五折误差衡量整体预测表现，不能证明某一组配比会达标</p></div>
+      <div class="visual feature-stage" id="trust-demo"><div class="visual-top"><h3>再筛配比：这一组，值得试吗？</h3><button id="trust-play" type="button" class="button secondary">播放原理</button></div><div id="trust-stage"><noscript><p>先检查适用域，再比较强度下界，最后试配确认。95% 是单侧可靠度设计目标</p></noscript></div></div>
       <a class="handoff" href="#constitutive"><span class="handoff-meta">下一章 · 04</span><b class="handoff-title">受压本构</b><span class="handoff-why">配比锁定强度目标；本构把受压全过程，变成可计算的材料卡</span><span class="handoff-arrow" aria-hidden="true">↓</span></a>
     </section>
 

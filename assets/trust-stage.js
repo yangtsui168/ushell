@@ -98,7 +98,7 @@
           <p class="trust-stage__trial-note">以实测结果对照验收要求</p>
         </li>
       </ol>
-      <p class="trust-stage__scope"><strong>95%</strong> 是单侧可靠度设计目标，下方展示预测误差</p>
+      <p class="trust-stage__scope"><strong>95%</strong> 是单侧可靠度设计目标，不是五折验证的达标率</p>
     </div>`;
 
     const surface = root.querySelector('.trust-stage__surface');

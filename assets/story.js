@@ -63,7 +63,7 @@
     return values;
   }
   function axes(config, width, height) {
-    const pad = {l: width < 360 ? 45 : 53, r: width < 420 ? 23 : 35, t:35, b:62};
+    const pad = {l: width < 360 ? 51 : 56, r: width < 420 ? 23 : 35, t:35, b:62};
     const w = width-pad.l-pad.r, h = height-pad.t-pad.b;
     const x = v => pad.l + (v-config.x.min)/(config.x.max-config.x.min)*w;
     const y = v => pad.t + h - (v-config.y.min)/(config.y.max-config.y.min)*h;
@@ -175,38 +175,8 @@
   }
   // Looping is the default: the stage replays after a short dwell so a reader who
   // arrives mid-scroll still sees the whole sequence. Any manual pause stops it.
-  function loopNote(button) {
-    const note=child('span','loop-note','自动循环');
-    button.after(note);
-    return note;
-  }
-  function motion(panel, button, duration, draw, keyframes, hold=1700) {
-    let progress=reduce.matches ? 1 : 0, playing=false, requested=false, timer=0;
-    const ticker=clock(t=>{progress=t;draw(t);});
-    const label=button.textContent.replace(/^播放/,'');
-    const note=reduce.matches?null:loopNote(button);
-    function clearTimer(){if(timer){clearTimeout(timer);timer=0;}}
-    function sync() {
-      button.textContent=reduce.matches?'下一阶段':(playing?'暂停':progress>=1?'重新播放':progress>0?'继续':'播放')+label;
-      if(note)note.hidden=requested;
-    }
-    function pause() {clearTimer();ticker.stop();playing=false;sync();}
-    function replay() {
-      timer=setTimeout(()=>{
-        timer=0;if(!playing||document.hidden)return;
-        progress=0;draw(0);run();
-      },hold);
-    }
-    function run() {clearTimer();playing=true;sync();ticker.run(duration,progress>=1?0:progress,reduce.matches?null:replay);}
-    draw(progress);pause();
-    button.addEventListener('click',()=>{
-      requested=true;
-      if (playing) {pause();return;}
-      if (reduce.matches) {progress=keyframes.find(t=>t>progress+.001)??0;draw(progress);pause();return;}
-      run();
-    });
-    onceVisible(panel,()=>{if (!requested && !reduce.matches) run();});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden && playing) pause();});
+  function motion(root,button,duration,render,keyframes,hold) {
+    mountScene(root,button,()=>({duration,render,keyframes}),null,hold);
   }
   const selected = new Map((window.structureCharts || []).map(c=>[c.id,c]));
   for (const box of document.querySelectorAll('[data-structure]')) {
@@ -258,7 +228,7 @@
       currentStep=s;$('rig-status').textContent=stageCopy[s];
       [...$('rig-stages').children].forEach((el,i)=>{el.classList.toggle('is-current',i===s);el.classList.toggle('is-past',i<s);});
     }
-    motion($('rig-chart'),$('rig-play'),3800,renderRig,[.22,.44,.61,1],2100);
+    motion($('rig-chart'),$('rig-play'),3800,renderRig,[0,.22,.44,1],2100);
     const render=window.createDnnStage?.($('dnn-stage'),model.network);
     if(typeof render==='function') motion($('dnn-stage'),$('network-play'),render.duration || 2750,render,render.keyframes || [0,.36,.64,1],2600);
     for (const c of model.charts) {
@@ -271,12 +241,22 @@
       const cmp=chart(box,{mode:'fit',minHeight:209});cmp.set(c);drawOnce(box,cmp,1120);
     }
   }
-  function reveal(element) {
-    if(reduce.matches || !element.animate)return;
-    const parts=element.hasAttribute('data-sequence') ? [...element.children] : element.matches('.chapter-head') ? [...element.children] : [element];
-    parts.forEach((el,i)=>el.animate([{opacity:.68,transform:'translate3d(0,12px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:620,delay:Math.min(i,5)*70,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}));
+  // Native scroll owns the gesture. Animate only small editorial elements as they enter.
+  const touch=matchMedia('(pointer: coarse)');
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    const seen=new IntersectionObserver(entries=>{
+      for (const entry of entries) {
+        if(!entry.isIntersecting)continue;
+        seen.unobserve(entry.target);
+        const el=entry.target;
+        if(reduce.matches || !el.animate)continue;
+        el.animate([{opacity:.86,transform:'translate3d(0,8px,0)'},{opacity:1,transform:'none'}],{
+          duration:touch.matches?330:440,easing:'cubic-bezier(.22,.8,.3,1)'
+        });
+      }
+    },{threshold:.12});
+    document.querySelectorAll('.chapter-head[data-reveal],.mix-bridge').forEach(el=>seen.observe(el));
   }
-  document.querySelectorAll('[data-reveal],[data-sequence]').forEach(el => onceVisible(el,()=>reveal(el)));
   // Each scene renders a deterministic pose. Playback never locks out seeking or pausing.
   function mountScene(root, button, factory, controls=null, hold=1700) {
     const scene=factory?.(root);
@@ -287,8 +267,9 @@
     const cue=scene.stageViews || steps;
     const buttons=controls?.buttons || [];
     const range=controls?.range;
-    const note=reduce.matches?null:loopNote(button);
-    let progress=0, playing=false, requested=false, lastStep=-1, timer=0;
+    const panel=root.closest('.visual,.erection-player') || root.parentElement;
+    let progress=0, playing=false, userPaused=false, pointerFocus=false, keyboardHold=false, lastStep=-1, timer=0;
+    let visible=!('IntersectionObserver' in window);
     const ticker=clock(paint);
     function paint(t) {
       progress=clamp(t);
@@ -307,47 +288,62 @@
     function syncLabel() {
       root.dataset.playback=playing?'playing':progress>=1?'done':progress>0?'paused':'ready';
       button.textContent=reduce.matches?'下一阶段':(playing?'暂停':progress>=1?'重新播放':progress>0?'继续':'播放')+label;
-      if(note)note.hidden=requested;
     }
     function clearTimer(){if(timer){clearTimeout(timer);timer=0;}}
     function pause() {clearTimer();ticker.stop();playing=false;syncLabel();}
+    function canPlay(){return visible && !document.hidden && !reduce.matches && !userPaused && !keyboardHold;}
     function replay() {
       timer=setTimeout(()=>{
-        timer=0;if(!playing||document.hidden)return;
-        progress=0;paint(0);run();
+        timer=0;if(!playing || !canPlay())return;
+        paint(0);ticker.run(scene.duration || 6000,0,replay);
       },hold);
     }
-    function run() {clearTimer();playing=true;syncLabel();ticker.run(scene.duration || 6000,progress>=1?0:progress,reduce.matches?null:replay);}
-    function seek(t) {requested=true;pause();paint(t);syncLabel();}
+    function reconcile(restart=false) {
+      if(!canPlay()) {if(playing)pause();return;}
+      if(playing)return;
+      playing=true;
+      if(restart && progress>=1)paint(0);
+      syncLabel();
+      if(progress>=1)replay();else ticker.run(scene.duration || 6000,progress,replay);
+    }
+    function seek(t) {userPaused=true;pause();paint(t);syncLabel();}
     paint(reduce.matches?1:0);syncLabel();
-    // Pointer focus precedes click; let click pause from the actual running state.
-    button.addEventListener('pointerdown',()=>{requested=true;});
+    button.addEventListener('pointerdown',()=>{pointerFocus=true;});
+    button.addEventListener('pointerup',()=>{pointerFocus=false;});
+    button.addEventListener('pointercancel',()=>{pointerFocus=false;});
     button.addEventListener('click',()=>{
-      requested=true;
-      if(playing) {pause();return;}
+      pointerFocus=false;
       if(reduce.matches) {seek(cue.find(t=>t>progress+.001)??cue[0]);return;}
-      run();
+      if(playing) {userPaused=true;pause();return;}
+      userPaused=keyboardHold=false;
+      reconcile(true);
     });
     buttons.forEach((b,i)=>b.addEventListener('click',()=>seek(cue[i])));
     if(range) {
-      range.addEventListener('pointerdown',()=>{requested=true;pause();});
+      range.addEventListener('pointerdown',()=>{userPaused=true;pause();});
       range.addEventListener('input',()=>seek(Number(range.value)/1000));
     }
-    const panel=root.parentElement;
-    panel.addEventListener('focusin',()=>{if(!requested && playing)pause();});
+    panel.addEventListener('focusin',e=>{
+      if(e.target===button && pointerFocus)return;
+      if(e.target.matches?.('button,input,a') && e.target.matches(':focus-visible')) {
+        keyboardHold=true;reconcile();
+      }
+    });
+    panel.addEventListener('focusout',e=>{
+      if(!panel.contains(e.relatedTarget) && keyboardHold){keyboardHold=false;reconcile();}
+    });
     if ('IntersectionObserver' in window) {
       const view=new IntersectionObserver(([entry])=>{
-        if(!entry.isIntersecting || entry.intersectionRatio<.22) {if(playing)pause();return;}
-        if(requested || reduce.matches || document.hidden || panel.contains(document.activeElement))return;
-        if(!playing)run();
-      },{threshold:[0,.12,.22]});
+        const size=Math.min(entry.boundingClientRect.height,entry.rootBounds?.height || innerHeight);
+        visible=entry.isIntersecting && entry.intersectionRect.height>=Math.min(48,size*.20);
+        reconcile();
+      },{threshold:[0,.035,.07,.12,.22]});
       view.observe(root);
-    }
-    document.addEventListener('visibilitychange',()=>{if(document.hidden && playing)pause();});
+    } else reconcile();
+    document.addEventListener('visibilitychange',()=>reconcile());
     reduce.addEventListener?.('change',()=>{
-      if(playing)pause();
-      if(reduce.matches)paint(cue.find(t=>t>=progress)??1);
-      syncLabel();
+      if(reduce.matches){pause();paint(cue.find(t=>t>=progress)??1);syncLabel();}
+      else reconcile();
     });
   }
   mountScene($('trust-stage'),$('trust-play'),window.createTrustStage,null,1900);
@@ -357,57 +353,40 @@
     buttons:[...document.querySelectorAll('[data-erection-step]')],range:$('erection-scrub')
   },1400);
 
-  // 试验实拍：整组照片循环轮播，悬停或聚焦时让位给读者
-  (function gallery() {
-    const box=document.querySelector('[data-gallery]');
-    if (!box) return;
-    const slides=[...box.querySelectorAll('.gallery-slide')];
-    const dots=[...box.querySelectorAll('.gallery-dots button')];
-    if (slides.length<2) return;
-    let index=0, timer=0, held=false, visible=false;
-    function show(next) {
-      index=(next+slides.length)%slides.length;
-      slides.forEach((slide,i)=>slide.classList.toggle('is-current',i===index));
-      dots.forEach((dot,i)=>i===index?dot.setAttribute('aria-current','true'):dot.removeAttribute('aria-current'));
-    }
-    function stop() {if(timer){clearTimeout(timer);timer=0;}}
-    function schedule() {
-      stop();
-      if (held || !visible || document.hidden || reduce.matches) return;
-      timer=setTimeout(()=>{show(index+1);schedule();},5200);
-    }
-    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule();}));
-    box.addEventListener('pointerenter',()=>{held=true;stop();});
-    box.addEventListener('pointerleave',()=>{held=false;schedule();});
-    box.addEventListener('focusin',()=>{held=true;stop();});
-    box.addEventListener('focusout',()=>{held=false;schedule();});
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visible?schedule():stop();},{threshold:[0,.35]}).observe(box);
-    } else {visible=true;schedule();}
-    document.addEventListener('visibilitychange',()=>document.hidden?stop():schedule());
-    show(0);
-  })();
-
-  const navLinks=[...document.querySelectorAll('.nav a')];
-  const navSections=navLinks.map(a=>document.querySelector(a.hash));
+  const navLinks=[...document.querySelectorAll('.nav a'), document.querySelector('.shell-nav')];
+  const navSections=navLinks.map(link=>document.querySelector(link.hash));
   const spineLinks=[...document.querySelectorAll('.spine a')];
   const spineRail=document.querySelector('.spine ol');
-  let ticking=false;
+  const bar=$('reading-progress'), header=$('header');
+  let frame=0, measure=true, bottoms=1, cut=0, tops=[], active=-2;
   function pagePosition() {
-    const bottom=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    $('reading-progress').style.transform=`scaleX(${clamp(scrollY/bottom)})`;
-    const cut=$('header').getBoundingClientRect().bottom+innerHeight*.27;
-    let active=-1;
-    navSections.forEach((section,i)=>{if(section.getBoundingClientRect().top<cut)active=i;});
-    const passport=$('passport').getBoundingClientRect().top<cut;
-    navLinks.forEach((a,i)=>{if(!passport && i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
-    const current=passport?6:active;
-    spineLinks.forEach((a,i)=>a.toggleAttribute('aria-current',i===current));
-    if(spineRail)spineRail.style.setProperty('--fill',current<0?'0':((current+.55)/7).toFixed(3));
-    const shell=document.querySelector('.shell-nav');
-    if(passport)shell.setAttribute('aria-current','location');else shell.removeAttribute('aria-current');
-    ticking=false;
+    frame=0;
+    const y=scrollY;
+    if(measure) {
+      measure=false;
+      bottoms=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+      cut=header.offsetHeight+innerHeight*.27;
+      tops=navSections.map(section=>section.getBoundingClientRect().top+y);
+    }
+    bar.style.transform=`scaleX(${clamp(y/bottoms)})`;
+    let current=-1;
+    for(let i=0;i<tops.length;i++)if(tops[i]<y+cut)current=i;
+    if(current===active)return;
+    active=current;
+    for(const links of [navLinks,spineLinks])links.forEach((link,i)=>{
+      if(i===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+    });
+    spineRail?.style.setProperty('--fill',current<0?'0':((current+.55)/navLinks.length).toFixed(3));
   }
-  function queuePosition(){if(!ticking){ticking=true;requestAnimationFrame(pagePosition);}}
-  window.addEventListener('scroll',queuePosition,{passive:true});window.addEventListener('resize',queuePosition);pagePosition();
+  function queuePosition(){if(!frame)frame=requestAnimationFrame(pagePosition);}
+  function layoutChanged(){measure=true;queuePosition();}
+  window.addEventListener('scroll',queuePosition,{passive:true});
+  window.addEventListener('resize',layoutChanged,{passive:true});
+  window.addEventListener('pageshow',layoutChanged);
+  if('ResizeObserver' in window) {
+    const layout=new ResizeObserver(layoutChanged);
+    layout.observe(header);
+    layout.observe(document.querySelector('main'));
+  }
+  pagePosition();
 })();
