@@ -104,11 +104,12 @@
       if (kind==='points') {
         const series=config.series;
         clipped.append(svg('path',{d:`M${x(config.x.min)} ${y(config.y.min)}L${x(config.x.max)} ${y(config.y.max)}`,stroke:'#6e87ad','stroke-dasharray':'5 5',fill:'none'}));
-        layers=series.map((s,i) => {
-          const hue=foldColors[i], group=svg('g',{'data-fold':i,fill:hue});
+        for (const [i,s] of series.entries()) {
+          const hue=foldColors[i], group=svg('g',{'data-fold':i,opacity:'.43'});
           const d=s.points.map(([xp,yp])=>`M${x(xp).toFixed(2)} ${y(yp).toFixed(2)}h.02`).join('');
-          group.append(svg('path',{d,stroke:hue,'stroke-width':'4','stroke-linecap':'round',fill:'none'}));clipped.append(group);return group;
-        });
+          group.append(svg('path',{d,stroke:hue,'stroke-width':'4','stroke-linecap':'round',fill:'none'}));
+          clipped.append(group);
+        }
         entries.push(['实测＝预测','#6e87ad','dashed']);
       } else {
         if (kind==='rig') {
@@ -140,13 +141,8 @@
     function render(t) {
       progress = t;
       if (!config || !a) return;
-      if (kind==='points') {
-        layers.forEach((g,i) => {
-          const active=t<0 || i===t;
-          g.style.opacity=t<0 ? '.43' : active ? '.78' : '.08';
-          if (active) g.parentNode.append(g);
-        });
-      } else if (kind==='rig') {
+      if (kind==='points') return;
+      if (kind==='rig') {
         const points=config.series[0].points;
         const v=t;
         clip.setAttribute('width',Math.max(0,a.x(v)-a.pad.l+1));
@@ -187,23 +183,19 @@
   }
   const mix = window.mixEvidence;
   if (mix) {
-    const scatter=chart($('fold-plot'),{mode:'points',minHeight:227});
+    const scatter=chart($('fold-plot'),{mode:'points',minHeight:280});
     const axis={min:50,max:300,step:50};
-    const msg=$('fold-summary');
-    const summary=msg.textContent;
     scatter.set({id:'oof',title:'28 天实测与折外预测散点',x:{...axis,label:'实测（MPa）'},y:{...axis,label:'预测（MPa）'},series:mix.folds.map(points=>({points}))});
-    const rows=mix.folds.map((_,i)=>{
-      const el=child('li');el.append(child('b','',`第 ${i+1} 折`),child('span','','折外'));return el;
+    const rows=mix.foldMae.map((error,i)=>{
+      const row=child('li');
+      const track=child('span','fold-track');
+      track.setAttribute('aria-hidden','true');
+      track.style.setProperty('--fold-color',foldColors[i]);
+      track.style.setProperty('--fold-width',`${100*error/25}%`);
+      row.append(child('b','',`第 ${i+1} 折`),track,child('strong','fold-value',error.toFixed(2)));
+      return row;
     });
     $('fold-grid').replaceChildren(...rows);
-    let previous;
-    function showFold(i) {
-      if(previous===i)return;previous=i;scatter.render(i);
-      rows.forEach((el,j)=>{el.classList.toggle('is-current',i===j);el.lastChild.textContent=i<0?'折外':i===j?'检验':'训练';});
-      msg.textContent=i<0?summary:`第 ${i+1} 折 · ${mix.folds[i].length} 个检验样本 · MAE ${mix.foldMae[i].toFixed(2)} MPa`;
-    }
-    showFold(-1);
-    if(!reduce.matches)onceVisible($('fold-plot'),()=>clock(t=>showFold(t>=1?-1:Math.min(4,Math.floor(t*5)))).run(3150));
   }
   const model=window.constitutiveEvidence;
   if (model?.charts?.length) {

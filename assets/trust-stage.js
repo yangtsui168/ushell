@@ -70,7 +70,7 @@
         </li>
         <li class="trust-stage__panel" data-trust-step="bound">
           <div class="trust-stage__heading"><span aria-hidden="true">02</span><b>复核强度下界</b></div>
-          <p class="trust-stage__copy">用单侧 95% 下界复核 28 天预测强度</p>
+          <p class="trust-stage__copy">按 95% 单侧可靠度设计目标，比较 28 天强度下界</p>
           <figure class="trust-stage__bound" aria-label="用同一个强度目标判断，A 的下界高于目标，通过；B 的下界低于目标，退回调整">
             <div class="trust-stage__plot" style="--trust-target:${TARGET / WIDTH * 100}%">
               <div class="trust-stage__threshold" aria-hidden="true"><span>强度目标</span></div>
@@ -93,12 +93,10 @@
               <path class="trust-stage__motor" d="M94 18h22v18H94Z"/>
               <path class="trust-stage__press-force" d="M68 50v20m-4-4 4 4 4-4 M143 50v20m-4-4 4 4 4-4"/>
             </svg>
-            <figcaption>测同批试件的强度</figcaption>
+            <figcaption>实测同批试件强度，核对验收要求</figcaption>
           </figure>
-          <p class="trust-stage__trial-note">以实测结果对照验收要求</p>
         </li>
       </ol>
-      <p class="trust-stage__scope"><strong>95%</strong> 是单侧可靠度设计目标，不是五折验证的达标率</p>
     </div>`;
 
     const surface = root.querySelector('.trust-stage__surface');

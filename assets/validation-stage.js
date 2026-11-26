@@ -3,7 +3,6 @@
   'use strict';
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const steps = (from, to, count) => Array.from({ length: count }, (_, i) => from + (to - from) * i / (count - 1));
-  const FOLDS = [14.45, 18.30, 15.73, 19.85, 16.27];
   const OURS = 16.86;
   const BASE = 24.51;
   const SCALE = 28;
@@ -31,11 +30,10 @@
       <div class="val__bars">
         <div class="val__bar is-ours"><em>折外 MAE</em><div class="val__track"><i class="val__fill" data-fill="ours"></i></div><b>${OURS.toFixed(2)}</b></div>
         <div class="val__bar is-base"><em>中位数基线</em><div class="val__track"><i class="val__fill" data-fill="base"></i></div><b>${BASE.toFixed(2)}</b></div>
-        <div class="val__folds">${FOLDS.map((v, i) => `<div class="val__fold" data-fold="${i}"><span>${v.toFixed(2)}</span><i></i></div>`).join('')}</div>
       </div>
     </div>`;
 
-    const q = (sel, all) => all ? [...root.querySelectorAll(sel)] : root.querySelector(sel);
+    const q = (sel) => root.querySelector(sel);
     const rowA = q('[data-chips="random"]');
     const rowB = q('[data-chips="group"]');
     const chipsA = [...rowA.querySelectorAll('.val__chip')];
@@ -46,7 +44,6 @@
     const noteGroup = q('[data-note="group"]');
     const fillOurs = q('[data-fill="ours"]');
     const fillBase = q('[data-fill="base"]');
-    const folds = q('.val__fold', true);
     const leakIdx = [13, 17, 21];
 
     function render(t) {
@@ -67,11 +64,6 @@
       const grow = clamp((p - .70) / .18);
       fillOurs.style.transform = `scaleX(${(OURS / SCALE) * grow})`;
       fillBase.style.transform = `scaleX(${(BASE / SCALE) * grow})`;
-      folds.forEach((fold, i) => {
-        const h = clamp((p - .80 - i * .028) / .10);
-        fold.lastElementChild.style.height = `${(FOLDS[i] / BASE) * 34 * h}px`;
-        fold.classList.toggle('is-current', h > 0);
-      });
       root.dataset.valPhase = p >= 1 ? 'done' : p > .70 ? 'bars' : p > .46 ? 'group' : p > .24 ? 'leak' : 'split';
       root.dataset.valLeak = String(leakPath.dataset.on);
     }

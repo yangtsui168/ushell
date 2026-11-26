@@ -59,7 +59,7 @@
         <figure class="shell-diagram"><img src="assets/shell-section.svg" width="680" height="400" loading="lazy" alt="组合模壳剖面：1.5 毫米不锈钢覆面贴于预制 UHPC，双排 PBL 的下排孔埋入 UHPC，上排孔露出。"></figure>
         <div class="principle-text"><h3>三部分，各司其职</h3><ol class="part-explanation" data-sequence><li><b>1.5 mm 不锈钢覆面</b><span>形成连续耐蚀表面</span></li><li><b>双排孔 PBL 连接件</b><span>下排锚入预制层，上排连接后浇层</span></li><li><b>预制 UHPC 层</b><span>为薄钢板提供刚度，抵御浇筑冲击</span></li></ol></div>
       </div>
-      <a class="handoff" href="#structure"><span class="handoff-meta">下一章 · 02</span><b class="handoff-title">结构验证</b><span class="handoff-why">构造给出形式；强度与连接，仍要用实拍和曲线证明</span><span class="handoff-arrow" aria-hidden="true">↓</span></a>
+      <a class="handoff" href="#structure"><span class="handoff-meta">下一章 · 02</span><b class="handoff-title">结构验证</b><span class="handoff-arrow" aria-hidden="true">↓</span></a>
     </section>
 
     <section class="chapter band" id="structure" aria-labelledby="structure-title"><div class="wrap">
@@ -87,15 +87,26 @@
         <article class="test-entry" data-reveal><header><span>03</span><h3>组合柱轴压与偏压</h3></header><p>同类箍筋试件，偏心率 0.2 增至 0.3，峰值荷载下降约 8.1%</p><div class="plot" data-structure="column-axial"></div></article>
         <article class="test-entry" data-reveal><header><span>04</span><h3>组合墙偏压</h3></header><p>同偏心率 0.6、同为 4 个 PBL，增厚钢肋后极限荷载提高约 19.9%</p><div class="plot" data-structure="wall-weld-pbl-thickness"></div></article>
       </div>
-      <a class="handoff" href="#mix"><span class="handoff-meta">下一章 · 03</span><b class="handoff-title">可信配比</b><span class="handoff-why">结构试验看承载表现；材料配比先验证预测模型，再判断候选值不值得试配</span><span class="handoff-arrow" aria-hidden="true">↓</span></a>
+      <a class="handoff" href="#mix"><span class="handoff-meta">下一章 · 03</span><b class="handoff-title">可信配比</b><span class="handoff-arrow" aria-hidden="true">↓</span></a>
     </div></section>
 
     <section class="chapter wrap" id="mix" aria-labelledby="mix-title">
       <header class="chapter-head" data-reveal><p class="kicker">03 / 可信配比</p><h2 id="mix-title">固废降本，强度有门槛</h2><p>矿渣和超细粉煤灰替代部分胶材。先验证模型，再决定哪些配比值得试</p></header>
-      <div class="visual mix-visual" id="val-demo"><div class="visual-top"><h3>先验证模型：能预测没见过的文献吗？</h3><button id="val-play" type="button" class="button secondary">播放对比</button></div><div id="validation-stage"><noscript><p>按文献分组做五折验证，整篇留作检验。折外平均绝对误差 16.86 MPa，同折中位数基线 24.51 MPa</p></noscript></div><div class="split fold-split"><div><ol id="fold-grid" class="fold-grid" aria-label="五折验证轮次"></ol><p id="fold-summary" class="body-muted">折外检验 · 同一篇文献不跨折</p></div><div class="fold-chart"><h4>28 天强度 · 实测与预测</h4><div id="fold-plot" class="plot"></div></div></div><div class="metrics"><div><b>1,344</b><span>28 天数据点</span></div><div><b>144</b><span>文献分组</span></div><div><b>16.86 MPa</b><span>折外平均绝对误差</span></div><div><b>约 31%</b><span>较中位数基线误差下降</span></div></div></div>
-      <div class="mix-bridge"><b>模型有参考价值，新配比还要单独过关</b><p>五折误差衡量整体预测表现，不能证明某一组配比会达标</p></div>
+      <div class="visual mix-visual" id="val-demo"><div class="visual-top"><h3>先验证模型：能预测没见过的文献吗？</h3><button id="val-play" type="button" class="button secondary">播放对比</button></div><div id="validation-stage"><noscript><p>按文献分组做五折验证，整篇留作检验。折外平均绝对误差 16.86 MPa，同折中位数基线 24.51 MPa</p></noscript></div>
+         <div class="fold-evidence" id="fold-evidence">
+           <section class="fold-breakdown" aria-labelledby="fold-heading">
+             <div class="fold-heading"><h4 id="fold-heading">各折预测误差</h4><span>MAE / MPa</span></div>
+             <ol id="fold-grid" class="fold-grid" aria-label="按文献分组的五折检验误差，单位 MPa"></ol>
+           </section>
+           <section class="fold-chart" aria-labelledby="fold-chart-heading">
+             <h4 id="fold-chart-heading">28 天强度：实测与预测</h4>
+             <div id="fold-plot" class="plot"></div>
+           </section>
+         </div>
+         <div class="metrics"><div><b>1,344</b><span>28 天数据点</span></div><div><b>144</b><span>文献分组</span></div><div><b>16.86 MPa</b><span>折外平均绝对误差</span></div><div><b>约 31%</b><span>较中位数基线误差下降</span></div></div></div>
+      <div class="mix-bridge"><b>模型先验证，新配比仍需试配</b></div>
       <div class="visual feature-stage" id="trust-demo"><div class="visual-top"><h3>再筛配比：这一组，值得试吗？</h3><button id="trust-play" type="button" class="button secondary">播放原理</button></div><div id="trust-stage"><noscript><p>先检查适用域，再比较强度下界，最后试配确认。95% 是单侧可靠度设计目标</p></noscript></div></div>
-      <a class="handoff" href="#constitutive"><span class="handoff-meta">下一章 · 04</span><b class="handoff-title">受压本构</b><span class="handoff-why">配比锁定强度目标；本构把受压全过程，变成可计算的材料卡</span><span class="handoff-arrow" aria-hidden="true">↓</span></a>
+      <a class="handoff" href="#constitutive"><span class="handoff-meta">下一章 · 04</span><b class="handoff-title">受压本构</b><span class="handoff-arrow" aria-hidden="true">↓</span></a>
     </section>
 
     <section class="chapter band" id="constitutive" aria-labelledby="constitutive-title"><div class="wrap">
@@ -106,7 +117,7 @@
       </div>
       <div class="visual network-visual" id="dnn"><div class="visual-top"><h3>DNN · 学习完整曲线</h3><button class="button secondary" id="network-play" type="button">播放训练</button></div><div id="dnn-stage"></div></div>
       <div class="visual comparison-visual" id="comparison" data-reveal><div class="visual-top"><h3>试验与预测，曲线叠看</h3></div><div id="fit-grid" class="fit-grid"></div></div>
-      <a class="handoff" href="#station"><span class="handoff-meta">下一章 · 05</span><b class="handoff-title">出厂巡检</b><span class="handoff-why">材料卡描述的是理想试件；出厂之前，还要逐区检查真实表面</span><span class="handoff-arrow" aria-hidden="true">↓</span></a>
+      <a class="handoff" href="#station"><span class="handoff-meta">下一章 · 05</span><b class="handoff-title">出厂巡检</b><span class="handoff-arrow" aria-hidden="true">↓</span></a>
     </div></section>
 
     <section class="chapter wrap station" id="station" aria-labelledby="station-title">
@@ -120,7 +131,7 @@
         <div class="region-strip"><div class="region-copy"><h3>12 区巡检路线</h3><p>A3、B2 回放 Harvard UHPC 样板结果</p></div><ol class="region-grid" id="regions" aria-label="三行四列巡检分区"></ol></div>
       </div>
       <div class="visual feature-stage" id="crack-demo"><div class="visual-top"><h3>从样板图到裂缝图</h3><button id="crack-play" type="button" class="button secondary">播放识别</button></div><div id="crack-stage"><noscript><p>样板输入、VT6 分割对照与 Region ID 记录</p><img src="assets/panel-03-vt6.webp" width="453" height="434" alt="VT6 分割结果与人工标注对照"></noscript></div></div>
-      <a class="handoff" href="#erection"><span class="handoff-meta">下一章 · 06</span><b class="handoff-title">运输与吊装</b><span class="handoff-why">分区复核通过之后，同一个 Shell ID 才进入运输与吊装</span><span class="handoff-arrow" aria-hidden="true">↓</span></a>
+      <a class="handoff" href="#erection"><span class="handoff-meta">下一章 · 06</span><b class="handoff-title">运输与吊装</b><span class="handoff-arrow" aria-hidden="true">↓</span></a>
     </section>
 
     <section class="chapter field-band" id="erection" aria-labelledby="erection-title"><div class="wrap">
@@ -129,7 +140,7 @@
         <div id="erection-scene"><noscript><p>打开 JavaScript 后可查看三维演示：装运、到场、起吊、就位</p></noscript></div>
         <div class="erection-controls"><ol class="erection-chapters" aria-label="跳转到吊装阶段"><li><button type="button" data-erection-step="0">装运</button></li><li><button type="button" data-erection-step="1">到场</button></li><li><button type="button" data-erection-step="2">起吊</button></li><li><button type="button" data-erection-step="3">就位</button></li></ol><label class="erection-range"><span class="sr-only">吊装演示进度</span><input id="erection-scrub" type="range" min="0" max="1000" value="0"></label></div>
       </div>
-      <a class="handoff" href="#passport"><span class="handoff-meta">下一章 · 07</span><b class="handoff-title">构件档案</b><span class="handoff-why">就位之后，设计、试验、巡检与吊装的每次记录，都回到同一份档案</span><span class="handoff-arrow" aria-hidden="true">↓</span></a>
+      <a class="handoff" href="#passport"><span class="handoff-meta">下一章 · 07</span><b class="handoff-title">构件档案</b><span class="handoff-arrow" aria-hidden="true">↓</span></a>
     </div></section>
 
     <section id="passport" class="passport chapter" aria-labelledby="passport-title"><div class="wrap">
