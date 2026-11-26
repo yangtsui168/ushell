@@ -1,0 +1,209 @@
+/* Optical network stage. Everything is scoped to the mount point. */
+#dnn-stage {
+  container-type: inline-size;
+  min-width: 0;
+  --dnn-paper: #061424;
+  --dnn-ink: #e7f5fe;
+  --dnn-secondary: #a4bbcf;
+  --dnn-annotation: #88aeca;
+  --dnn-signal: #60e9ff;
+  --dnn-line: #29465d;
+  --dnn-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+
+#dnn-stage[data-dnn-phase='loss'] { --dnn-signal: #e1f4ff; }
+#dnn-stage[data-dnn-phase='reverse'] { --dnn-signal: #9dbaff; }
+#dnn-stage[data-dnn-phase='complete'] { --dnn-signal: #8ed9f3; }
+
+#dnn-stage .dnn-stage__body {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--dnn-ink);
+  color-scheme: dark;
+  border: 1px solid #2b4c66;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 53% 42%, #103350 0%, transparent 66%),
+    linear-gradient(140deg, #0a1c30, var(--dnn-paper) 46%, #07111f);
+  box-shadow: inset 0 1px 0 #9cdfff12, 0 12px 26px #0922391f;
+}
+
+#dnn-stage .dnn-stage__body::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(#69b7e610 1px, transparent 1px),
+    linear-gradient(90deg, #69b7e610 1px, transparent 1px),
+    linear-gradient(#69b7e609 1px, transparent 1px),
+    linear-gradient(90deg, #69b7e609 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: center;
+  mask-image: linear-gradient(transparent 5%, #000 23% 75%, transparent 95%);
+}
+
+#dnn-stage .dnn-stage__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  row-gap: 4px;
+  margin: 0 clamp(14px, 2.3cqi, 27px);
+  padding: 15px 0 12px;
+  border-bottom: 1px solid var(--dnn-line);
+}
+
+#dnn-stage .dnn-stage__type,
+#dnn-stage .dnn-stage__architecture,
+#dnn-stage .dnn-stage__field-title,
+#dnn-stage .dnn-stage__caption,
+#dnn-stage .dnn-stage__step-copy { margin: 0; }
+
+#dnn-stage .dnn-stage__type {
+  color: var(--dnn-ink);
+  font-weight: 720;
+  font-size: 1rem;
+  letter-spacing: .04em;
+}
+
+#dnn-stage .dnn-stage__architecture {
+  color: var(--dnn-secondary);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#dnn-stage .dnn-stage__figure {
+  display: grid;
+  grid-template-columns: minmax(8.25rem, 1fr) minmax(0, 4.75fr) minmax(10.25rem, 1.21fr);
+  gap: clamp(8px, 1.4cqi, 18px);
+  align-items: center;
+  padding: 7px clamp(14px, 2.3cqi, 27px) 14px;
+}
+
+#dnn-stage .dnn-stage__fields {
+  min-width: 0;
+  padding-left: 10px;
+  border-left: 1px solid var(--dnn-line);
+  transition: border-color 140ms ease-out;
+}
+
+#dnn-stage[data-dnn-phase='forward'] .dnn-stage__fields--input,
+#dnn-stage[data-dnn-phase='loss'] .dnn-stage__fields--output,
+#dnn-stage[data-dnn-phase='reverse'] .dnn-stage__fields--output {
+  border-color: var(--dnn-signal);
+}
+
+#dnn-stage .dnn-stage__field-title {
+  color: var(--dnn-ink);
+  font-weight: 760;
+  font-size: .95rem;
+  letter-spacing: .1em;
+  margin-bottom: 5px;
+}
+
+#dnn-stage .dnn-stage__field-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#dnn-stage .dnn-stage__field-list li {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 0;
+  color: var(--dnn-ink);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+#dnn-stage .dnn-stage__field-detail { display: inline-block; max-inline-size: 100%; }
+
+#dnn-stage .dnn-stage__field-port {
+  color: var(--dnn-annotation);
+  font: 500 .72rem/1 var(--dnn-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+#dnn-stage .dnn-stage__diagram { position: relative; min-width: 0; }
+#dnn-stage .dnn-stage__graph { display: block; width: 100%; height: auto; aspect-ratio: 700 / 286; }
+#dnn-stage .dnn-stage__caption { color: var(--dnn-secondary); text-align: center; font-size: .775rem; line-height: 1.5; }
+#dnn-stage .dnn-stage__frame { fill: none; stroke: #668fab; stroke-width: .75; opacity: .26; }
+#dnn-stage .dnn-stage__plate { stroke: #366b89; stroke-width: 1; }
+#dnn-stage .dnn-stage__plate-back { stroke: #244a66; stroke-width: .85; }
+#dnn-stage .dnn-stage__ticks { fill: none; stroke: #4c829e; stroke-width: .8; }
+#dnn-stage .dnn-stage__bank-label { fill: #96b9d1; font: 600 19px var(--dnn-mono); letter-spacing: 2px; }
+#dnn-stage .dnn-stage__route { fill: none; stroke: #509abb; stroke-width: .86; opacity: .31; }
+#dnn-stage .dnn-stage__beam path { fill: none; stroke: var(--dnn-signal); }
+#dnn-stage .dnn-stage__beam-halo { stroke-width: 5; opacity: .13; }
+#dnn-stage .dnn-stage__beam-light { stroke-width: 1.4; opacity: .94; }
+#dnn-stage .dnn-stage__terminal { fill: #10324b; stroke: #568caa; stroke-width: 1.2; }
+#dnn-stage .dnn-stage__terminal-line { fill: none; stroke: var(--dnn-signal); stroke-width: 1.1; opacity: calc(.18 + var(--dnn-energy, .2) * .62); }
+#dnn-stage .dnn-stage__lens-rim { fill: #0c263a; stroke: var(--dnn-signal); opacity: calc(.14 + var(--dnn-energy, .2) * .49); }
+#dnn-stage .dnn-stage__lens { stroke: var(--dnn-signal); stroke-width: 1.15; stroke-opacity: calc(.24 + var(--dnn-energy, .2) * .76); }
+#dnn-stage .dnn-stage__lens-point { fill: var(--dnn-signal); opacity: calc(.47 + var(--dnn-energy, .2) * .53); }
+#dnn-stage .dnn-stage__packet-halo { fill: var(--dnn-signal); opacity: .52; filter: blur(3px); }
+#dnn-stage .dnn-stage__packet-light { fill: #effdff; }
+#dnn-stage .dnn-stage__direction,
+#dnn-stage .dnn-stage__detector { opacity: 0; transition: opacity 120ms ease-out; }
+#dnn-stage .dnn-stage__direction { fill: none; stroke: var(--dnn-signal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#dnn-stage .dnn-stage__direction--reverse { stroke-dasharray: 5 3; }
+#dnn-stage .dnn-stage__detector path { fill: none; stroke: var(--dnn-signal); stroke-dasharray: 3 2; stroke-width: 1.3; }
+#dnn-stage .dnn-stage__detector text { fill: var(--dnn-signal); font: 600 18px var(--dnn-mono); letter-spacing: 2px; }
+#dnn-stage[data-dnn-phase='forward'] .dnn-stage__direction--forward,
+#dnn-stage[data-dnn-phase='loss'] .dnn-stage__detector,
+#dnn-stage[data-dnn-phase='reverse'] .dnn-stage__direction--reverse { opacity: .93; }
+
+#dnn-stage .dnn-stage__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0 clamp(14px, 2.3cqi, 27px) 16px;
+  margin: 0;
+  gap: clamp(12px, 2.1cqi, 25px);
+  list-style: none;
+}
+
+#dnn-stage .dnn-stage__step {
+  padding: 9px 0 0;
+  min-width: 0;
+  border-top: 2px solid var(--dnn-line);
+  transition: border-color 140ms ease-out;
+}
+
+#dnn-stage .dnn-stage__step.is-past { border-color: #557a94; }
+#dnn-stage .dnn-stage__step[aria-current='step'] { border-color: var(--dnn-signal); }
+#dnn-stage .dnn-stage__step[aria-current='step'] .dnn-stage__step-title { color: var(--dnn-signal); }
+#dnn-stage .dnn-stage__step-label { display: flex; align-items: baseline; gap: 7px; }
+#dnn-stage .dnn-stage__step-mark { color: var(--dnn-annotation); font: 600 1.05rem/1 var(--dnn-mono); }
+#dnn-stage .dnn-stage__step-title { color: var(--dnn-ink); font-weight: 730; font-size: .925rem; line-height: 1.4; }
+#dnn-stage .dnn-stage__step-copy { color: var(--dnn-secondary); font-size: .825rem; line-height: 1.52; margin-top: 3px; }
+
+@container (max-width: 740px) {
+  #dnn-stage .dnn-stage__figure { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
+  #dnn-stage .dnn-stage__diagram { grid-column: 1 / -1; grid-row: 1; }
+  #dnn-stage .dnn-stage__fields { align-self: start; }
+  #dnn-stage .dnn-stage__fields--input { grid-column: 1; grid-row: 2; }
+  #dnn-stage .dnn-stage__fields--output { grid-column: 2; grid-row: 2; }
+}
+
+@container (max-width: 460px) {
+  #dnn-stage .dnn-stage__steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #dnn-stage .dnn-stage__step { padding-top: 7px; }
+  #dnn-stage .dnn-stage__step-label { gap: 8px; }
+  #dnn-stage .dnn-stage__step-copy { padding-left: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dnn-stage .dnn-stage__body * { animation: none; transition: none; }
+  #dnn-stage .dnn-stage__packets { display: none; }
+}
+
+@media (forced-colors: active) {
+  #dnn-stage .dnn-stage__step[aria-current='step'] { border-color: Highlight; }
+  #dnn-stage .dnn-stage__graph { forced-color-adjust: none; background: #061424; }
+}

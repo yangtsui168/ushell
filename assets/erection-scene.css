@@ -1,0 +1,25 @@
+/* Scoped to the replaceable canvas mount; the parent owns captions and controls. */
+#erection-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #152234 radial-gradient(ellipse at 50% 64%, #35485e, #172436 67%, #101a2a);
+}
+#erection-scene > .erection-scene-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#erection-scene > .erection-scene-canvas[hidden] { display: none; }
+#erection-scene:not(.erection-scene-live):empty::before {
+  content: '三维吊装示意';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #e2eaf0;
+  font: 500 .9rem/1.4 system-ui, sans-serif;
+}

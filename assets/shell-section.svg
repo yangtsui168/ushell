@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" role="img" aria-labelledby="shell-title shell-desc">
+  <title id="shell-title">不锈钢–UHPC 组合永久模壳 · 浇筑前局部透视</title>
+  <desc id="shell-desc">1：示例厚度 1.5 mm 的 304 不锈钢外覆面。2：焊接在钢板内侧的 PBL 竖向开孔肋，错列双排孔中靠底板的一排埋入 UHPC，透视区以虚线显示；另一排露出 UHPC，现场浇筑后埋入核心混凝土。3：预制 UHPC 层紧贴钢覆面。核心混凝土处于待浇筑状态，示意并非施工详图。</desc>
+  <!-- Material sequence: U壳智造 Final Report §1.1 Fig. 1 and competition decks. Two-row welded web: 20261031西安会议-杨勇定稿 slide 29. -->
+  <defs>
+    <linearGradient id="steel" x1="0" x2="1" y1=".08" y2=".76" gradientUnits="objectBoundingBox">
+      <stop stop-color="#eff8ff"/><stop offset=".36" stop-color="#a9c4df"/><stop offset=".63" stop-color="#f5fbff"/><stop offset="1" stop-color="#789dbf"/>
+    </linearGradient>
+    <linearGradient id="skin-edge" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#415f83"/><stop offset=".51" stop-color="#7a9abc"/><stop offset="1" stop-color="#234b73"/>
+    </linearGradient>
+    <linearGradient id="uhpc-top" x1="0" x2="1" y1="0" y2=".85" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f8fbff"/><stop offset=".47" stop-color="#e2ecf4"/><stop offset="1" stop-color="#c7d9e8"/>
+    </linearGradient>
+    <linearGradient id="uhpc-cut" x1="0" x2=".5" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d7e5f0"/><stop offset="1" stop-color="#9cb2c7"/>
+    </linearGradient>
+    <linearGradient id="ghost" x1="0" x2="1" y1=".2" y2=".8" gradientUnits="objectBoundingBox">
+      <stop stop-color="#b7d3ef" stop-opacity=".82"/><stop offset=".46" stop-color="#e2f2ff" stop-opacity=".57"/><stop offset="1" stop-color="#a3c8e9" stop-opacity=".64"/>
+    </linearGradient>
+    <linearGradient id="web" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#779fc7"/><stop offset=".24" stop-color="#396586"/><stop offset=".67" stop-color="#547d9e"/><stop offset="1" stop-color="#365d85"/>
+    </linearGradient>
+    <linearGradient id="veil" x1="0" x2="1" y1="0" y2=".32" gradientUnits="objectBoundingBox">
+      <stop stop-color="#9fc6e9" stop-opacity=".72"/><stop offset=".45" stop-color="#dfedf9" stop-opacity=".66"/><stop offset="1" stop-color="#9fc6e9" stop-opacity=".65"/>
+    </linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#3e638e" stop-opacity=".22"/><stop offset=".66" stop-color="#547da6" stop-opacity=".10"/><stop offset="1" stop-color="#547da6" stop-opacity="0"/></radialGradient>
+    <pattern id="aggregate" width="53" height="35" patternUnits="userSpaceOnUse">
+      <path d="M3 4l1.2-.6m5 21 1.5.6m6-16 1.5-.7m4 22 1 .5m6-22 1.7-.7m3 13 2 .6m5-18 1.2.8m4 24 2-.5m3-12 1.1 .3" stroke="#557492" stroke-opacity=".39" stroke-width=".84" stroke-linecap="round"/>
+      <path d="M6 15h1m5 18 .6-.4m13-17 1.5-.5m10 17h1m14-13 1.7 .4" stroke="#fff" stroke-opacity=".91" stroke-width="1.05" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="ghost-grain" width="53" height="35" patternUnits="userSpaceOnUse">
+      <path d="M3 4l1.2-.6m5 21 1.5.6m6-16 1.5-.7m4 22 1 .5m6-22 1.7-.7m3 13 2 .6m5-18 1.2.8m4 24 2-.5m3-12 1.1 .3" stroke="#4c79a3" stroke-opacity=".24" stroke-width=".76" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="brush" width="81" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(14.14)">
+      <path d="M0 1h52m-31 3h60m-72 3h65m-57 3h49" fill="none" stroke="#f3f9ff" stroke-opacity=".46" stroke-width=".55"/>
+    </pattern>
+    <style>
+      .rim{stroke:#6288aa;stroke-width:1.2;stroke-linejoin:round;fill:none}
+      .ghost-edge{stroke:#638bae;stroke-width:1.25;stroke-dasharray:5 4;fill:none;opacity:.85}
+      .tip-line{stroke:#3e6387;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .guide-copy,.legend{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-weight:650;fill:#244b71}
+    </style>
+  </defs>
+  <g id="floor-reflection" aria-hidden="true">
+    <ellipse cx="333" cy="270" rx="292" ry="46" fill="url(#shadow)" transform="rotate(10 333 270)"/>
+  </g>
+  <g id="stainless-steel-facing" aria-label="1.5 mm 不锈钢覆面">
+<polygon points="64,208.575 497,317.691 608.63,215.211 608.63,213.636 497,316.116 64,207" fill="url(#skin-edge)" stroke="#244d76" stroke-width="1.08" stroke-linejoin="round"/>
+<polygon points="64,207 497,316.116 608.63,213.636 175.63,104.52" fill="url(#steel)"/>
+<polygon points="64,207 497,316.116 608.63,213.636 175.63,104.52" fill="url(#brush)"/>
+<polyline points="64,207 497,316.116 608.63,213.636" fill="none" stroke="#e5f4ff" stroke-width=".82"/>
+</g>
+<g id="uhpc-body" aria-label="预制 UHPC 层">
+<polygon points="367.63,152.904 608.63,213.636 608.63,171.636 367.63,110.904" fill="url(#ghost)" opacity=".39"/>
+<polygon points="64,165 256,213.384 367.63,110.904 175.63,62.52" fill="url(#uhpc-top)"/>
+<polygon points="64,165 256,213.384 367.63,110.904 175.63,62.52" fill="url(#aggregate)"/>
+<polygon points="64,207 256,255.384 256,213.384 64,165" fill="url(#uhpc-cut)"/>
+<polygon points="64,207 256,255.384 256,213.384 64,165" fill="url(#aggregate)"/>
+<polyline points="64,207 64,165 175.63,62.52 367.63,110.904" fill="none" class="rim"/>
+<polyline points="64,165 256,213.384" fill="none" stroke="#f8fcff" stroke-width="1.8"/>
+<polygon points="256,213.384 497,274.116 608.63,171.636 367.63,110.904" fill="url(#ghost)"/>
+<polygon points="256,213.384 497,274.116 608.63,171.636 367.63,110.904" fill="url(#ghost-grain)"/>
+</g>
+<g id="welded-double-row-pbl" aria-label="双排错列 PBL 开孔钢肋">
+<g aria-hidden="true" transform="matrix(1 .252 0 -1 156.11 122.44)"><path d="M0 42H192V0H433V86H0Z M 55.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 104.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 153.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 202.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 251.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 300.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 349.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 398.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 231.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 280.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 329.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 378.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z" fill="#284f74" fill-rule="evenodd" stroke="#284f74" stroke-width=".86"/></g>
+<polygon points="154.28,38.12 587.28,147.236 589.11,145.556 156.11,36.44" fill="#bad6ed" stroke="#527ba1" stroke-width=".65"/>
+<polygon points="587.28,233.236 589.11,231.556 589.11,145.556 587.28,147.236" fill="#2c567b" stroke="#274c6d" stroke-width=".75"/>
+<g transform="matrix(1 .252 0 -1 154.28 124.12)" aria-hidden="true">
+<path d="M0 42H192V0H433V86H0Z M 55.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 104.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 153.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 202.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 251.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 300.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 349.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 398.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 231.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 280.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 329.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 378.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z" fill="url(#web)" fill-rule="evenodd" stroke="#305b7f" stroke-width=".79"/>
+<path d="M1 85H432" fill="none" stroke="#daebf9" stroke-opacity=".75" stroke-width="1.28"/>
+<path d="M56.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M75.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M105.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M124.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M154.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M173.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M203.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M222.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M252.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M271.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M301.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M320.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M350.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M369.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M399.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M418.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<circle cx="239" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+<circle cx="288" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+<circle cx="337" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+<circle cx="386" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+</g>
+<g aria-hidden="true" transform="matrix(1 .252 0 -1 119.51 156.04)"><path d="M0 42H192V0H433V86H0Z M 55.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 104.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 153.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 202.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 251.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 300.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 349.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 398.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 231.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 280.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 329.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 378.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z" fill="#284f74" fill-rule="evenodd" stroke="#284f74" stroke-width=".86"/></g>
+<polygon points="117.68,71.72 550.68,180.836 552.51,179.156 119.51,70.04" fill="#bad6ed" stroke="#527ba1" stroke-width=".65"/>
+<polygon points="550.68,266.836 552.51,265.156 552.51,179.156 550.68,180.836" fill="#2c567b" stroke="#274c6d" stroke-width=".75"/>
+<g transform="matrix(1 .252 0 -1 117.68 157.72)" aria-hidden="true">
+<path d="M0 42H192V0H433V86H0Z M 55.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 104.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 153.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 202.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 251.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 300.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 349.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 398.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 231.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 280.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 329.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 378.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z" fill="url(#web)" fill-rule="evenodd" stroke="#305b7f" stroke-width=".79"/>
+<path d="M1 85H432" fill="none" stroke="#daebf9" stroke-opacity=".75" stroke-width="1.28"/>
+<path d="M56.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M75.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M105.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M124.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M154.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M173.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M203.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M222.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M252.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M271.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M301.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M320.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M350.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M369.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M399.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M418.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<circle cx="239" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+<circle cx="288" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+<circle cx="337" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+<circle cx="386" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+</g>
+<g aria-hidden="true" transform="matrix(1 .252 0 -1 80.47 191.88)"><path d="M0 42H192V0H433V86H0Z M 55.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 104.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 153.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 202.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 251.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 300.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 349.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 398.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 231.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 280.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 329.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 378.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z" fill="#284f74" fill-rule="evenodd" stroke="#284f74" stroke-width=".86"/></g>
+<polygon points="78.64,107.56 511.64,216.676 513.47,214.996 80.47,105.88" fill="#bad6ed" stroke="#527ba1" stroke-width=".65"/>
+<polygon points="511.64,302.676 513.47,300.996 513.47,214.996 511.64,216.676" fill="#2c567b" stroke="#274c6d" stroke-width=".75"/>
+<g transform="matrix(1 .252 0 -1 78.64 193.56)" aria-hidden="true">
+<path d="M0 42H192V0H433V86H0Z M 55.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 104.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 153.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 202.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 251.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 300.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 349.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 398.8 68 a 10.2 10.2 0 1 0 20.4 0 a 10.2 10.2 0 1 0 -20.4 0Z M 231.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 280.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 329.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z M 378.3 19.5 a 7.7 7.7 0 1 0 15.4 0 a 7.7 7.7 0 1 0 -15.4 0Z" fill="url(#web)" fill-rule="evenodd" stroke="#305b7f" stroke-width=".79"/>
+<path d="M1 85H432" fill="none" stroke="#daebf9" stroke-opacity=".75" stroke-width="1.28"/>
+<path d="M56.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M75.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M105.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M124.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M154.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M173.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M203.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M222.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M252.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M271.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M301.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M320.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M350.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M369.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<path d="M399.27 68 a9.729999999999999 9.729999999999999 0 0 1 19.46 0" fill="none" stroke="#bfd5e9" stroke-opacity=".82" stroke-width="1.0"/>
+<path d="M418.82 68 a9.819999999999999 9.819999999999999 0 0 1 -19.64 0" fill="none" stroke="#23496c" stroke-width="1.08"/>
+<circle cx="239" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+<circle cx="288" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+<circle cx="337" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+<circle cx="386" cy="19.5" r="6.9" fill="#afcce6" fill-opacity=".9" stroke="#d9e9f7" stroke-width=".7"/>
+</g>
+</g>
+<g id="local-uhpc-transparency" aria-label="UHPC 局部半透明，埋孔以虚线显示">
+<polygon points="256,255.384 497,316.116 497,274.116 256,213.384" fill="url(#veil)"/>
+<polygon points="256,255.384 497,316.116 497,274.116 256,213.384" fill="url(#ghost-grain)"/>
+<polygon points="497,316.116 608.63,213.636 608.63,171.636 497,274.116" fill="url(#veil)"/>
+<polygon points="497,316.116 608.63,213.636 608.63,171.636 497,274.116" fill="url(#ghost-grain)"/>
+<polyline points="256,213.384 497,274.116 608.63,171.636" fill="none" stroke="#eff8ff" stroke-opacity=".95" stroke-width="1.55"/>
+<polyline points="64,207 497,316.116 608.63,213.636" fill="none" stroke="#edf7ff" stroke-width=".93"/>
+<polyline points="256,255.384 256,213.384 367.63,110.904" fill="none" class="ghost-edge"/>
+<polyline points="497,316.116 497,274.116 608.63,171.636" fill="none" stroke="#638bae" stroke-width=".82" stroke-opacity=".73"/>
+<g transform="matrix(1 .252 0 -1 78.64 193.56)" fill="#bfd8ed" fill-opacity=".54" stroke="#345e85" stroke-width="1.25" stroke-dasharray="3 2.6">
+<circle cx="239" cy="19.5" r="7.7"/>
+<circle cx="288" cy="19.5" r="7.7"/>
+<circle cx="337" cy="19.5" r="7.7"/>
+<circle cx="386" cy="19.5" r="7.7"/>
+</g>
+</g>
+<g id="callouts" aria-hidden="true">
+<path d="M47 271L97 271L195 240.799" class="tip-line"/>
+<circle cx="195" cy="240.799" r="3.4" fill="#315e89" stroke="#f0f7fe" stroke-width="1.02"/>
+<circle cx="47" cy="271" r="15.8" fill="#24537e" stroke="#f2f8ff" stroke-width="2.1"/><text x="47" y="278.2" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">1</text>
+<path d="M44 140L47 171L115 195.852" class="tip-line"/>
+<circle cx="115" cy="195.852" r="3.4" fill="#315e89" stroke="#f0f7fe" stroke-width="1.02"/>
+<circle cx="44" cy="140" r="15.8" fill="#24537e" stroke="#f2f8ff" stroke-width="2.1"/><text x="44" y="147.2" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">3</text>
+<path d="M619 99L579 99L514.28 137.84" class="tip-line"/>
+<circle cx="514.28" cy="137.84" r="3.4" fill="#315e89" stroke="#f0f7fe" stroke-width="1.02"/>
+<circle cx="619" cy="99" r="15.8" fill="#24537e" stroke="#f2f8ff" stroke-width="2.1"/><text x="619" y="106.2" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">2</text>
+<path d="M392 313L431 313L431 285L420 266" class="tip-line"/>
+<g class="guide-copy" font-size="23"><text x="619" y="68" text-anchor="middle">外露孔</text><text x="316" y="321">埋入孔</text></g>
+</g>
+<g id="legend" aria-hidden="true">
+  <path d="M24 339.5H656" stroke="#6689aa" stroke-opacity=".46" stroke-width="1"/>
+  <g class="legend" font-size="23" letter-spacing="-.2">
+    <text x="64" y="378">1.5 mm 钢覆面</text><text x="287" y="378">双排孔 PBL</text><text x="501" y="378">预制 UHPC</text>
+  </g>
+<circle cx="42" cy="370" r="15.8" fill="#24537e" stroke="#f2f8ff" stroke-width="2.1"/><text x="42" y="377.2" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">1</text>
+<circle cx="265" cy="370" r="15.8" fill="#24537e" stroke="#f2f8ff" stroke-width="2.1"/><text x="265" y="377.2" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">2</text>
+<circle cx="479" cy="370" r="15.8" fill="#24537e" stroke="#f2f8ff" stroke-width="2.1"/><text x="479" y="377.2" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">3</text>
+</g>
+</svg>
