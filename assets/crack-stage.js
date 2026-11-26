@@ -8,10 +8,10 @@
   // A displayed source tile (column 2, row 2 of a 4×4 grid), not the model's tiling parameters.
   const TILE = { x: 25, y: 25, size: 25 };
   const steps = [
-    { label: '样板取样', heading: '先找到样板上的裂缝', copy: '读取 A3 对应的 Harvard UHPC 样板输入。', view: '样板输入图', code: 'RGB', alt: 'Harvard UHPC 03 号样板输入图：黑底上的浅色裂缝。' },
-    { label: '局部切片', heading: '按网格查看局部', copy: '放大原图一格，保留它在整张图上的位置。', view: '输入网格示意', code: 'RGB / PATCH', alt: '在输入图上示意四乘四网格，放大第二行第二列的原图局部。' },
-    { label: '结果对照', heading: '在同一位置对比裂缝', copy: '回放已保存的 VT6 对照图，区分重合、额外预测与漏检。', view: 'VT6 与人工标注对照', code: 'VT6', alt: '同一坐标下的 VT6 与人工标注对照：重合为绿、额外预测为红、漏检为蓝。' },
-    { label: '分区回写', heading: '凭区号找回原位置', copy: '以 A3 关联样板输入与对照图，供同位复拍和人工复核。', view: 'VT6 与人工标注对照', code: 'VT6 / A3', alt: 'VT6 对照图关联至演示分区 A3，待人工复核。' }
+    { label: '样板取样', heading: '先找到样板上的裂缝', copy: '读取 A3 对应的 Harvard UHPC 样板输入', view: '样板输入图', code: 'RGB', alt: 'Harvard UHPC 03 号样板输入图：黑底上的浅色裂缝' },
+    { label: '局部切片', heading: '按网格查看局部', copy: '放大原图一格，保留它在整张图上的位置', view: '输入网格示意', code: 'RGB / PATCH', alt: '在输入图上示意四乘四网格，放大第二行第二列的原图局部' },
+    { label: '结果对照', heading: '在同一位置对比裂缝', copy: '回放已保存的 VT6 对照图，区分重合、额外预测与漏检', view: 'VT6 与人工标注对照', code: 'VT6', alt: '同一坐标下的 VT6 与人工标注对照：重合为绿、额外预测为红、漏检为蓝' },
+    { label: '分区回写', heading: '凭区号找回原位置', copy: '以 A3 关联样板输入与对照图，供同位复拍和人工复核', view: 'VT6 与人工标注对照', code: 'VT6 / A3', alt: 'VT6 对照图关联至演示分区 A3，待人工复核' }
   ];
 
   const clamp = (n) => Math.max(0, Math.min(1, n));
@@ -131,7 +131,7 @@
         const step = steps[phase];
         viewLabel.textContent = scanning ? '输入 → VT6 对照' : step.view;
         viewCode.textContent = scanning ? 'RGB → VT6' : step.code;
-        view.setAttribute('aria-label', scanning ? '以同一坐标逐步揭示 VT6 对照图。' : step.alt);
+        view.setAttribute('aria-label', scanning ? '以同一坐标逐步揭示 VT6 对照图' : step.alt);
       }
       if (phase !== lastPhase || lastWriteback !== written) {
         root.dataset.written = written ? 'true' : 'false';

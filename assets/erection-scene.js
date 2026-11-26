@@ -5,8 +5,8 @@
   const keyframes = Object.freeze([0, .22, .38, .82]);
   const stageViews = Object.freeze([0, .29, .62, 1]);
   const labels = [
-    '装运：叠合楼板固定于平板车上。', '到场：平板车停稳，吊具移入作业位置。',
-    '起吊：四点吊索张紧，叠合楼板从运输车上抬升。', '就位：楼板对准支承并下放。'
+    '装运：叠合楼板固定于平板车上', '到场：平板车停稳，吊具移入作业位置',
+    '起吊：四点吊索张紧，叠合楼板从运输车上抬升', '就位：楼板对准支承并下放'
   ];
   const rgb = (hex) => [16, 8, 0].map(k => ((hex >> k) & 255) / 255);
   const palette = Object.fromEntries(Object.entries({

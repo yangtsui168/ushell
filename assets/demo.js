@@ -82,7 +82,7 @@
     });
     const check=phase==='result' && !!stem;
     live.dataset.tone=check?'review':'';
-    const text={idle:['巡检路线待启动','相机从 A1 开始，依次覆盖三行分区。'],move:[`${region} · 相机移动`,'X/Y 滑轨定位到下一拍摄点。'],capture:[`${region} · 停稳拍照`,'当前画面绑定到分区编号。'],infer:[`${region} · 送入视觉模型`,stem?'关联 VT6 裂缝分割结果。':'相机图像进入识别队列。'],result:check?[`${region} · 疑似裂缝待复核`,'保留位置、输入图和分割结果，以便同位复拍。']:[`${region} · 记录拍摄位置`,'按分区归档图像与拍摄位置。'],done:['12 区巡检回放完成','A3、B2 的疑似裂缝位置进入人工复核队列。']}[phase];
+    const text={idle:['巡检路线待启动','相机从 A1 开始，依次覆盖三行分区'],move:[`${region} · 相机移动`,'X/Y 滑轨定位到下一拍摄点'],capture:[`${region} · 停稳拍照`,'当前画面绑定到分区编号'],infer:[`${region} · 送入视觉模型`,stem?'关联 VT6 裂缝分割结果':'相机图像进入识别队列'],result:check?[`${region} · 疑似裂缝待复核`,'保留位置、输入图和分割结果，以便同位复拍']:[`${region} · 记录拍摄位置`,'按分区归档图像与拍摄位置'],done:['12 区巡检回放完成','A3、B2 的疑似裂缝位置进入人工复核队列']}[phase];
     live.querySelector('strong').textContent=text[0];live.querySelector('p').textContent=text[1];
     showFrame();setButton();
   }

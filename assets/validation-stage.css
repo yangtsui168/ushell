@@ -1,0 +1,44 @@
+/* 分折训练对比：随机切分示意 vs 按文献分组，再接折外误差 */
+.val{--ink:#142239;--muted:#4a5c76;--blue:#174cc5;--line:#dbe5f3;font-size:15px}
+.val__surface{border:1px solid #e3ebf6;border-radius:16px;background:#fff;padding:clamp(14px,2vw,22px)}
+.val__row{display:grid;gap:9px}
+.val__row+.val__row{margin-top:16px;padding-top:16px;border-top:1px solid #eef3fa}
+.val__head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.val__head b{font-size:15px;letter-spacing:-.01em}
+.val__head span{font-size:13px;color:var(--muted)}
+.val__chips{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;position:relative;height:34px}
+.val__chip{border-radius:3px;background:#c9d7ea;opacity:0;transform:translateY(4px) scale(.86);transition:opacity .34s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1),background .3s ease}
+.val__chip[data-on=true]{opacity:1;transform:none}
+.val__chip.is-test{background:#8fb3ea}
+.val__chip.is-leak{background:#c8622a;box-shadow:0 0 0 2px #fff,0 0 0 3px #c8622a4d}
+.val__chip.is-group{background:#b9cbe4}
+.val__chip.is-hold{background:#174cc5;box-shadow:0 0 0 2px #fff,0 0 0 3px #174cc580}
+.val__split{position:absolute;top:-4px;bottom:-4px;width:2px;background:#c8622a;left:calc(62.5% - 1px);opacity:0;transition:opacity .3s ease}
+.val__split[data-on=true]{opacity:1}
+.val__leakline{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.val__leakline path{fill:none;stroke:#c8622a;stroke-width:1.6;stroke-dasharray:4 4;opacity:0;transition:opacity .4s ease}
+.val__leakline path[data-on=true]{opacity:1}
+.val__note{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;opacity:0;transition:opacity .4s ease}
+.val__note[data-on=true]{opacity:1}
+.val__note i{width:7px;height:7px;border-radius:50%;background:#c8622a;flex:0 0 auto}
+.val__note.is-blue i{background:var(--blue)}
+.val__bars{display:grid;gap:12px;margin-top:2px}
+.val__bar{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.val__bar em{font-style:normal;color:var(--muted)}
+.val__bar .val__track{position:relative;height:9px;border-radius:5px;background:#eef3fa;overflow:hidden}
+.val__bar .val__fill{position:absolute;inset:0;border-radius:5px;transform-origin:left;transform:scaleX(0);transition:transform .85s cubic-bezier(.22,1,.36,1)}
+.val__bar.is-base .val__fill{background:#b9c7d9}
+.val__bar.is-ours .val__fill{background:linear-gradient(90deg,#174cc5,#3d87d8)}
+.val__bar b{font-variant-numeric:tabular-nums;font-weight:750;letter-spacing:-.01em}
+.val__folds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px;align-items:end}
+.val__fold{display:grid;gap:5px;justify-items:center;align-content:end;font-size:11px;color:#7d92ad;font-variant-numeric:tabular-nums}
+.val__fold i{display:block;width:min(100%,54px);height:0;border-radius:3px 3px 0 0;background:#dbe6f5;transition:height .5s cubic-bezier(.22,1,.36,1),background .3s ease}
+.val__fold.is-current i{background:#9dbbef}
+@media(max-width:620px){
+  .val__chips{gap:2px;height:30px}
+  .val__bar{grid-template-columns:minmax(80px,auto) minmax(0,1fr) auto;font-size:12px}
+  .val__surface{padding:14px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .val__chip,.val__split,.val__leakline path,.val__note,.val__fill,.val__fold i{transition:none}
+}

@@ -49,7 +49,7 @@
       <ol class="trust-stage__rail" aria-label="可信配比筛选流程">
         <li class="trust-stage__panel" data-trust-step="domain">
           <div class="trust-stage__heading"><span aria-hidden="true">01</span><b>检查适用域</b></div>
-          <p class="trust-stage__copy">按配比、纤维和养护条件找近邻。</p>
+          <p class="trust-stage__copy">按配比、纤维和养护条件找近邻</p>
           <figure class="trust-stage__domain" aria-label="候选 A、B 靠近参考样本，候选 C 缺少可比近邻">
             <svg class="trust-stage__domain-map" viewBox="0 0 240 130" width="240" height="130" aria-hidden="true" focusable="false">
               <path class="trust-stage__region" d="M19 86C14 57 27 30 53 21c35-13 74-4 89 17 17 26 4 58-17 70-23 14-85 17-106-22Z"/>
@@ -70,8 +70,8 @@
         </li>
         <li class="trust-stage__panel" data-trust-step="bound">
           <div class="trust-stage__heading"><span aria-hidden="true">02</span><b>复核强度下界</b></div>
-          <p class="trust-stage__copy">用单侧 95% 下界复核 28 天预测强度。</p>
-          <figure class="trust-stage__bound" aria-label="用同一个强度目标判断。A 的下界高于目标，通过；B 的下界低于目标，退回调整。">
+          <p class="trust-stage__copy">用单侧 95% 下界复核 28 天预测强度</p>
+          <figure class="trust-stage__bound" aria-label="用同一个强度目标判断，A 的下界高于目标，通过；B 的下界低于目标，退回调整">
             <div class="trust-stage__plot" style="--trust-target:${TARGET / WIDTH * 100}%">
               <div class="trust-stage__threshold" aria-hidden="true"><span>强度目标</span></div>
               ${distribution('A', 26, '通过')}
@@ -82,7 +82,7 @@
         </li>
         <li class="trust-stage__panel" data-trust-step="trial">
           <div class="trust-stage__heading"><span aria-hidden="true">03</span><b>试配确认</b></div>
-          <p class="trust-stage__copy">A 仅进入试配，不直接用于工程。</p>
+          <p class="trust-stage__copy">A 仅进入试配，不直接用于工程</p>
           <figure class="trust-stage__trial" aria-label="制作同批试件，以强度实测值对照验收要求">
             <svg class="trust-stage__press" viewBox="0 0 210 127" width="210" height="127" aria-hidden="true" focusable="false">
               <path class="trust-stage__press-frame" d="M48 106V17H162V106 M44 17H166 M38 107H172 M32 112H178"/>
@@ -95,10 +95,10 @@
             </svg>
             <figcaption>测同批试件的强度</figcaption>
           </figure>
-          <p class="trust-stage__trial-note">以实测结果对照验收要求。</p>
+          <p class="trust-stage__trial-note">以实测结果对照验收要求</p>
         </li>
       </ol>
-      <p class="trust-stage__scope"><strong>95%</strong> 是单侧可靠度设计目标。下方展示的是预测误差。</p>
+      <p class="trust-stage__scope"><strong>95%</strong> 是单侧可靠度设计目标，下方展示预测误差</p>
     </div>`;
 
     const surface = root.querySelector('.trust-stage__surface');

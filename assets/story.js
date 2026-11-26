@@ -246,7 +246,7 @@
     const [x0,y0]=pts[Math.max(0,crossing-1)], [x1,y1]=pts[Math.max(0,crossing)];
     const engagement=y1===y0 ? x1 : interp(.8*peak[1],y0,y1,x0,x1);
     const end=pts.at(-1)[0];
-    const stageCopy=['压头下移，接触试件。','传感器独立记录试件荷载。','四柱接入旁路，试件荷载独立计量。','峰后应力下降，继续采集荷载与变形。'];
+    const stageCopy=['压头下移，接触试件','传感器独立记录试件荷载','四柱接入旁路，试件荷载独立计量','峰后应力下降，继续采集荷载与变形'];
     const rig=window.createCompressionRig?.($('compression-rig'));
     let currentStep=-1;
     function renderRig(t) {
@@ -274,7 +274,7 @@
   function reveal(element) {
     if(reduce.matches || !element.animate)return;
     const parts=element.hasAttribute('data-sequence') ? [...element.children] : element.matches('.chapter-head') ? [...element.children] : [element];
-    parts.forEach((el,i)=>el.animate([{opacity:.72,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,delay:Math.min(i,4)*60,easing:'cubic-bezier(.2,.75,.27,1)'}));
+    parts.forEach((el,i)=>el.animate([{opacity:.68,transform:'translate3d(0,12px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:620,delay:Math.min(i,5)*70,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}));
   }
   document.querySelectorAll('[data-reveal],[data-sequence]').forEach(el => onceVisible(el,()=>reveal(el)));
   // Each scene renders a deterministic pose. Playback never locks out seeking or pausing.
@@ -352,9 +352,41 @@
   }
   mountScene($('trust-stage'),$('trust-play'),window.createTrustStage,null,1900);
   mountScene($('crack-stage'),$('crack-play'),window.createCrackStage,null,1900);
+  mountScene($('validation-stage'),$('val-play'),window.createValidationStage,null,1600);
   mountScene($('erection-scene'),$('erection-play'),window.createErectionScene,{
     buttons:[...document.querySelectorAll('[data-erection-step]')],range:$('erection-scrub')
   },1400);
+
+  // 试验实拍：整组照片循环轮播，悬停或聚焦时让位给读者
+  (function gallery() {
+    const box=document.querySelector('[data-gallery]');
+    if (!box) return;
+    const slides=[...box.querySelectorAll('.gallery-slide')];
+    const dots=[...box.querySelectorAll('.gallery-dots button')];
+    if (slides.length<2) return;
+    let index=0, timer=0, held=false, visible=false;
+    function show(next) {
+      index=(next+slides.length)%slides.length;
+      slides.forEach((slide,i)=>slide.classList.toggle('is-current',i===index));
+      dots.forEach((dot,i)=>i===index?dot.setAttribute('aria-current','true'):dot.removeAttribute('aria-current'));
+    }
+    function stop() {if(timer){clearTimeout(timer);timer=0;}}
+    function schedule() {
+      stop();
+      if (held || !visible || document.hidden || reduce.matches) return;
+      timer=setTimeout(()=>{show(index+1);schedule();},5200);
+    }
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule();}));
+    box.addEventListener('pointerenter',()=>{held=true;stop();});
+    box.addEventListener('pointerleave',()=>{held=false;schedule();});
+    box.addEventListener('focusin',()=>{held=true;stop();});
+    box.addEventListener('focusout',()=>{held=false;schedule();});
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visible?schedule():stop();},{threshold:[0,.35]}).observe(box);
+    } else {visible=true;schedule();}
+    document.addEventListener('visibilitychange',()=>document.hidden?stop():schedule());
+    show(0);
+  })();
 
   const navLinks=[...document.querySelectorAll('.nav a')];
   const navSections=navLinks.map(a=>document.querySelector(a.hash));

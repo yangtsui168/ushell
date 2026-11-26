@@ -40,3 +40,14 @@
   .spine ol::after,.spine a::before,.spine a span,.handoff-arrow{transition:none}
   .handoff:hover .handoff-arrow,.handoff:focus-visible .handoff-arrow{transform:none}
 }
+
+/* 赛事与团队标识：两枚浅色卡片，收束整页 */
+.credits{padding-block:clamp(26px,4vw,44px);background:var(--paper);border-top:1px solid var(--line)}
+.credits-inner{display:flex;align-items:center;gap:clamp(10px,1.6vw,16px);flex-wrap:wrap}
+.credits-tile{display:grid;place-items:center;padding:10px 14px;background:#fff;border:1px solid #e3ebf6;border-radius:12px}
+.credits-tile img{display:block;height:44px;width:auto}
+.credits-tile.is-team img{height:66px}
+@media(max-width:680px){
+  .credits-tile img{height:36px}
+  .credits-tile.is-team img{height:56px}
+}
